@@ -63,65 +63,71 @@ by choosing one of the other very common options like ollama, lm-studio etc.
 the agentic part will be described in detail later.
 
 i did some experiments with various models and i would currently strongly
-recommend the qwen 3.5, 3.6 or 3.8 models for anything coding related as they
-quite consistenly gave best results in my experiments. besides those there are
-also two rather unknown models which surprised me in a very positive way:
-grootteam-groot-19b-a3b (quantized gguf files from bartowski) which is a bit
-like the little brother or sister of qwen3.6-35b-a3b with nearly the same
-quality but lower memory requirements and spark-x2.6-4b which stands out due to
-its extremely low memory requirements (it can run even run with 4gb of ram and
-still delivering surprisingly good results). what might also be a quite good
-option are the muse-glimmer and gemma-4 models. regarding model sizes my
-experiments showed that 4B or smaller models were simply not able to handle
-anything complex and often got completely lost quickly. starting with
-qwen-3.5-9B (sometimes even qwen-3.5-4B) i got relatively consistently useable
-results and larger models of course are likely to improve the situation even
-more. there are often also so called fine-tuned versions of those models which
-claim to generate tokens faster, require less memory or give more accurate
+recommend the qwen, inkling and muse glimmer models for anything coding related
+as they quite consistenly gave best results in my experiments. besides those
+there are also a few rather unknown models which might be a good option for
+lower memory setups: minicpm5-15b-a2.5b, spark-x2.6-4b and
+grootteam-groot-19b-a3b (all available as quantized gguf files from bartowski)
+where the last one is a bit like the little brother or sister of
+qwen3.6-35b-a3b with nearly the same quality but lower memory requirements and
+spark-x2.6-4b which stands out due to its extremely low memory requirements (it
+can run even run with 4gb of ram and still delivering surprisingly good
+results). what might also be a quite good option for generic knowledge are the
+gemma-4 models which are not that much recommended for coding.  there are often
+also so called fine-tuned versions of those models which claim to generate
+tokens faster, require less memory or reasoning effort or give more accurate
 results as the base models, but usually the real gain is very small or not
 really measurable or they are even worse than the corresponding base models, so
-the recommendation would be to stay with the base models.
+my recommendation would be to stay with the base models.
 
-as a result the following models seem to make sense for a certain ram size of
-the llm system and should give useable results to a good degree (they are
+as a result the following models seem to be a good start for a certain ram size
+of the llm system and should give useable results to a good degree (they are
 essentially the maximum size possible for the given ram size - smaller models
 with more ram are of course no problem):
-- 4gb: qwen-3.5-4b-q3, spark-x2.6-4b-q3 or gemma-4-e2b-q4
-- 6gb: qwen-3.5-4b-q4/q5, spark-x2.6-4b-q4/q5 or gemma-4-e2b-q5/q6
-- 8gb: qwen-3.5-9b-q4, spark-x2.6-4b-q5/q6, groot-19b-a3b-iq2,
-  gemma-4-e4b-q4/q5 or gemma-4-12b-q3
-- 12gb: qwen-3.5-9B-q5, spark-x2.6-q8, groot-19b-a3b-iq3, gemma-4-12b-q4 or
-  gemma-4-26b-a4b-q2
-- 16gb: qwen-3.6-35b-a3b-q2/iq3, qwen-3.8-27b-q2/iq3, groot-19b-a3b-q4,
-  muse-glimmer-30b-q2/q3, gemma-4-26b-a4b-q3 or gemma-4-12b-q5
-- 24gb: qwen-3.6-35b-a3b-q3/q4, qwen-3.8-27b-q3/q4, groot-19b-a3b-q6,
-  muse-glimmer-30b-q4/q5 or gemma-4-26b-a4b-q4/q5
-- 32gb: qwen-3.6-35b-a3b-q4/q5, qwen-3.8-27b-q5/q6, muse-glimmer-30b-q5/q6 or
-  gemma-4-26b-a4b-q5/q6
+- 4gb: spark-x2.6-4b-q3, qwen3.5-4b-q3, gemma-4-e2b-q4
+- 6gb: spark-x2.6-4b-q4/q5, qwen3.5-4b-q4/q5, gemma-4-e2b-q5/q6
+- 8gb: qwen3.5-9b-q4, spark-x2.6-4b-q5/q6, minicpm5-15b-a2.5b-q2,
+  groot-19b-a3b-q2, gemma-4-e4b-q4/q5, gemma-4-12b-q3
+- 12gb: minicpm5-15b-a2.5b-q4, qwen4-35b-a3b-q1, inkling-2-mini-q2,
+  qwen3.5-9B-q5, spark-x2.6-q8, groot-19b-a3b-q3, gemma-4-12b-q4,
+gemma-4-26b-a4b-q2
+- 16gb: qwen4-35b-a3b-q2, inkling-2-mini-q3, muse-glimmer-30b-1.5-q2/q3,
+  qwen3.8-27b-q2/q3, qwen3.6-35b-a3b-q2/q3, minicpm5-15b-a2.5b-q6,
+gemma-4-26b-a4b-q3, gemma-4-12b-q5
+- 24gb: qwen4-35b-a3b-q3, inkling-2-mini-q4, muse-glimmer-1.5-30b-q4/q5,
+  qwen3.8-27b-q3/q4, qwen3.6-35b-a3b-q3/q4, gemma-4-26b-a4b-q4/q5
+- 32gb: qwen4-35b-a3b-q4/q5, inkling-1-mini-q8, muse-glimmer-1.5-30b-q5/q6,
+  qwen3.8-27b-q5/q6, qwen3.6-35b-a3b-q4/q5, gemma-4-26b-a4b-q5/q6
 
-the different q-values stand for different quantizations which are something
-like different resolutions of the models: the higher the more correct, but also
-larger (= more ram required) and q4 seems to be currently something like the
-lower limit for useful results with larger models allowing to go a bit lower
-even still. the iq models are tuned a bit more for reduced memory requirements
-by giving up a bit of performance. the different rbB-values stand for billions
-of parameters: again the more the better, but again also larger (= more ram
-required) and there are some special cases where not all parameters are active
-like a3b or a4b with 3 or 4 billion active parameters which means they need the
-memory for all the b parameters, but the calculations are only done on the axb
-parameters and are thus a bit faster without loosing too much of detail. exb
-like e2b or e4b stands for effectively that many billion parameters and is thus
-similar to the axb by using less parameters in the end than the model has.
+they are sorted in the order i would recommend them and they are ment as a
+starting point for own sizing experiments. the different q-values stand for
+different quantizations which are something like different resolutions of the
+models: the higher the more correct, but also larger (= more ram required) and
+q4 seems to be currently something like the lower limit for useful results with
+larger models allowing to go a bit lower even still (sometimes even down to q1
+for qwen4). the iq models are tuned a bit more for reduced memory requirements
+by giving up a bit of performance and are a good option to try as well if
+memory is tight. the different xB-values stand for billions of parameters:
+again the more the better, but again also larger (= more ram required) and
+there are some special cases where not all parameters are active like a3b or
+a4b with 3 or 4 billion active parameters which means they need the memory for
+all the b parameters, but the calculations are only done on the axb parameters
+and are thus a bit faster without loosing too much of detail. exb like e2b or
+e4b stands for effectively that many billion parameters and is thus similar to
+the axb by using less parameters in the end than the model has.
 
 for getting the models i would recommend the corresponding unsloth
-"-ud-qx_k_xl" versions in gguf format (for use with llama.cpp) from
+"-ud" versions in gguf format (for use with llama.cpp) from
 https://huggingface.co/unsloth - for example for qwen-3.5-9b-q4 that would be
 https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/main/Qwen3.5-9B-UD-Q4_K_XL.gguf
 via the "files and versions" tab of
 https://huggingface.co/unsloth/Qwen3.5-9B-GGUF
 
-another good and reliable source for quantized models in gguf format is
-https://huggingface.co/bartowski
+other good and reliable sources for quantized models in gguf format are
+https://huggingface.co/ISTA-DASLab and https://huggingface.co/bartowski - i
+would not recomment to use models from unknown authors without a good
+reputation as in an agentic setup a bad model might cause harm by the actions
+it triggers, even if the model file is not executed itself.
 
 ## the surprisingly old ai server machine
 
@@ -146,7 +152,7 @@ stuff from samsung, sk hynix, micron etc. worked fine so far)
 - there seems to be a problem when using llama.cpp with more than 16gb of ram
   and the vulkan driver, at least i regularly got strange memory corruption
 errors from the amdgpu kernel driver when using larger models on systems with
-more than 16gb of ram (see the update note below)
+more than 16gb of ram (see the detailed info below)
 - it has two sata m2 ssd slots (not nvme) and those disks can be found used
   cheap as well
 - the cpu is slow, but the gpu is quite ok for such a small system of that age
@@ -162,15 +168,21 @@ called unified memory) and usually about half of the ram can be accessed by the
 gpu directly with llama.cpp via the mesa vulkan gpu driver (or even more - see
 below).
 
-update: i just noticed that for some so far unknown reason running llama.cpp
-with the vulkan driver on a hp t630 with 24gb or 32gb of ram (16+8 or 16+16)
-sometimes results in strange edc/ecc memory errors from the amdgpu driver. this
-sometimes happens reproducable and reliable across reboots even and another
-time it just works fine without any errors again reproducable and reliable
-across reboots. i saw the same problem on three different t630 machines and so
-far have no idea why it seems to come up from time to time and work perfectly
-well other times. so better avoid the hp t630 for llm use with more than 16gb
-of ram.
+t630 gpu issues: i just noticed that for some so far unknown reason running
+llama.cpp with the vulkan driver on a hp t630 with 24gb or 32gb of ram (16+8 or
+16+16) sometimes results in strange edc/ecc memory errors from the amdgpu
+driver. this sometimes happens reproducable and reliable across reboots even
+and another time it just works fine without any errors again reproducable and
+reliable across reboots. i saw the same problem on three different t630
+machines and so far have no idea why it seems to come up from time to time and
+work perfectly well other times. so better avoid the hp t630 for llm use with
+more than 16gb of ram. sadly with llama.cpp optimizing its vulkan codemoreand
+more it seems to trigger also more and more hardware or software bugs on this
+old machine, so that small models which were still running file with llama.cpp
+v1.0.0 like qwen3.5-9b or spark-x2.6-4b also trigger those strange errors with
+llama.cpp v1.2.0 even on a system with only 8gb of ram - my guess meanwhile is
+that the problem is not releated to the ram or ram size, but more to how
+heavily the vulkan gpu driver is used.
 
 a good alternative for more than 16gb of ram and quite a bit more powerful on
 cpu and gpu side might be devices built around the ryzen
@@ -178,7 +190,10 @@ cpu and gpu side might be devices built around the ryzen
 for llm usage (around 4-5 times the tokens per second compared to the hp t630).
 recommended devices would be the lenovo m715q tiny and m75q tiny (gen 1) as
 well as some hp elitedesk mini and prodesk mini devices. the hp devices have
-the disadvantage that the fan is always spinning, even when idle.
+the disadvantage that the fan is always spinning, even when idle. there are
+also plenty of rather cheap mini pcs with ryzen 3500u/4300u or similar cpus
+around which are similar in performance as the above mentioned lenovo or hp
+ryzen systems and also very useable for local llm experiments.
 
 if you have some other old system around, here are some things to consider:
 - avoid the old j4105 etc. (or even older) celerons (like the popular fujitsu
@@ -193,7 +208,7 @@ memory slot and can only use at maximum half of the memory for the gpu
   be a good choice
 - even a h96max-v56 rockchip rk3566 tv box with (rare) 8gb ram was useable
   to some degree running on the cpu only (resulting in about half the speed of
-the t630)
+the t630, so do not expect wonders - such systems are slow in the end))
 
 some recommendations when setting up the system:
 - some recent linux (debian, ubuntu should all be fine - i used the debian
@@ -273,7 +288,8 @@ try to increase it step by step as long as everything still fits well into
 memory (65536, 81920, 98304, 114688, 131072 or even more), alternatively omit
 it and let the auto-fit determine which context size still fits well into
 memory (see below for how to use the auto-fit mode) and then maybe choose a
-slightly lower round number, 131072 is a good starting point for agentic use
+slightly lower round number, 131072 is a good starting point for agentic use or
+98304 if memory is short
 - ctk and ctv describe the quatization of the key (k) value (v) cache to reduce
   the (ram) memory required to hold it by lowering the resolution ... good
 values are q8_0 (better not lower, if absolutely needed maybe q5_1) for k and
@@ -292,28 +308,40 @@ ctv q8_0 and go down if there is not enough memory left to fit the whole model
   the memory usage for the model and the caches which is very helpful for
 tuning the commandline to a certain memory size
 - the remaining parameters are the recommended model parameters for qwen
-  3.5/3.6 for coding ... for gemma models those parameters would be "--temp 1.0
---top-p 0.95 --top-k 64"
+  3.5/3.6 for coding - see below for an overview of recommended options for
+different models.
 - lm mmap seems to be a good idea for newer versions of llama.cpp as it does no
   longer seem to default to it and it is required if not everything fits
 completely into (gpu) memory, maybe first try without it and if it results in
 errors during startup then add it and see if that helps or which way it runs
 better
 
-using those options one can achieve around 1+/- token per second for
+here is an overview of the recommended model options for agentic coding as a
+good starting point:
+- qwen: --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 ... temp can be set to
+  0.6 or 0.7 for simple tasks with reasoning disabled
+- qwen for heavily quantized q1 and maybe q2 models: --temp 1.0 --top-p 0.95
+  --top-k 20 --min-p 0.01 --presence-penalty 1.5
+- inkling 2 mini: --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.00
+- muse glimmer: --temp 1.0 --top-p 0.95 --top-k 64
+- minicpm5: --temp 1.0 --top-p 0.95 --min-p 0.00
+- spark-x2.6: --temp 0.6 --top-p 0.95 --top-k 0 --min-p 0.00
+- gemma 4 models: --temp 1.0 --top-p 0.95 --top-k 64
+
+using those options one can achieve around a few tokens per second for
 pre-processing (pp = i.e. the llm processing your input to it) and also for
 token generation (tg = i.e. the llm creating and writing output to us) on a hp
 t630 thin client with the models mentioned above and depending a bit on the
 actual model, ram size (i.e. how much of the model will fit directly into the
 gpu memory) and of course the system used. when using a coding agent like
 described below the pp value will get a bit better due to caching effects on
-the input (often around 5 times, so something around 5+/- token per second).
-the llama-server will print out statistics about preprocessing and token
-generation speed from time to time, so it is a good idea to keep the window
-where it got started open somewhere - this is also nice to see the requests
-coming in from the coding agent described below. the token rates do not really
-sound that high, but seing the llm in action shows that it is not that bad and
-its actually quite nice to see it at work.
+the input (often around 5 times or more).  the llama-server will print out
+statistics about preprocessing and token generation speed from time to time, so
+it is a good idea to keep the window where it got started open somewhere - this
+is also nice to see the requests coming in from the coding agent described
+below. the token rates do not really sound that high, but seing the llm in
+action shows that it is not that bad and its actually quite nice to see it at
+work.
 
 newer model gguf files might support "mtp" (multi-token-prediction) which in
 some cases can speed up token generation a bit. to enable it on supported
@@ -323,10 +351,14 @@ or 3 should give best results, but a bit of experimentation might be a good
 idea). as mtp requires more memory it only makes sense to enable it if there is
 extra memory available as otherwise it might even slow down token generation by
 pushing larger parts of the model out of memory or the gpu resulting in more
-re-reads from disk.
+re-reads from disk. most of the time nowadays the mtp token drafter is included
+in the gguf file, but sometimes it is provided separately and that separate mtp
+gguf file has then been added via "-md mtp.gguf" option of llama.cpp. the same
+option is also used to tell llama.cpp about other drafters like dspark for
+inkling 2 mini.
 
-update: here is a sample commandline from my experiments mentioned in the
-update above on the 4gb aarch64 ram system and running on cpu only
+if running on cpu only and not using the gpu, then a commandline like the
+following might be used:
 ```
 # when using openblas, please also do "export OMP_NUM_THREADS=1" before running llama-server
 ./build/bin/llama-server -m <path-to-your-model>/Qwen3.5-4B-UD-Q4_K_XL.gguf --reasoning off -fa on --fit off -t 4 --no-repack -ctk q8_0 -ctv q5_1 --jinja --host your-llama-server-ip --port 8033 --timeout 3600 -lv 4 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lm mmap --ctx-size 32768
@@ -347,9 +379,10 @@ omit the ctx-size and set ctk and ctv to q8_0 during a first llama-server run
 and follow its log output where it tries to fit the memory and will print to
 which value it will shrink the context size to fit everything. one can then use
 a context size slightly lower than that. if the resulting context size is too
-slow, then reducing ctv to q5_1 might be an option. alternatively or
+small, then reducing ctv to q5_1 might be an option. alternatively or
 additionally a model with a smaller quantization (q value) could be used to
-lower the memory requirements of the fitted model.
+lower the memory requirements of the fitted model. as a last resort one might
+also reduce ctk to q5_1 to save a bit more memory for the context.
 
 ## getting more memory the easy way and more tuning
 
@@ -432,87 +465,6 @@ algorithm built into llama.cpp (it can be seen in the beginning of the "-lv 4"
 logging output of llama.cpp) and then set it to that or a lower value via the
 "--ctx-size" parameter to make sure as much of the model as possible will be
 put into gpu memory - see above for details.
-
-## some real world examples
-
-here are a few example setups and what kind of preprocessing (pp - how fast can
-the llm read input) or token generation (tg - how fast can the model write
-output) speed to expect with them. those numbers are no real benchmark numbers,
-but just the numbers one gets when asking "what is the highest mountain on
-earth?" on the web-ui of llama-server and they get printed when the question
-got fully answered in the llama-server output with logging level "-lv 4". those
-numbers usually get lower as the context grows, especially in agentic usage -
-ending up with only half of those values or less is not uncommon after a few
-10k tokens. those examples are ment as a starting point for own experiments
-maybe.
-
-### hp t630 with 8gb ram Qwen3.5-9B-Q4
-
-- kernel cmdline additions for about 7gb of gtt memory: ttm.pages_limit=1835008 ttm.page_pool_size=1835008 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.5-9B-UD-Q4_K_XL.gguf --reasoning off -fa on --fit-target 260 -t 4 -ctk q8_0 -ctv q5_1 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 12 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --ctx-size 98304
-- achieved speed: pp 6.6 - tg 1.4
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb
-
-### hp t630 with 12gb ram Qwen3.5-9B-Q5
-
-- kernel cmdline additions for about 10.5gb of gtt memory: ttm.pages_limit=2752512 ttm.page_pool_size=2752512 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.5-9B-UD-Q5_K_XL.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q8_0 -ctv q8_0 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap--spec-type draft-mtp --spec-draft-n-max 2 --ctx-size 131072
-- achieved speed: pp 6.4 - tg 1.6
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, mtp model from Qwen3.5-9B-MTP-GGUF has to be used
-
-### hp t630 with 16gb ram Qwen3.6-35B-A3B-IQ3
-
-- kernel cmdline additions for about 14.5gb of gtt memory: ttm.pages_limit=3801088 ttm.page_pool_size=3801088 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.6-35B-A3B-UD-IQ3_S.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q8_0 -ctv q5_1 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --ctx-size 131072 
-- achieved speed: pp 6.5 - tg 2.7
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, mtp model from Qwen3.6-35B-A3B-MTP-GGUF could also be used with a smaller context, tg is quite good but due to IQ3 the cleverness of the model is limited and it might take longer to get to the point
-
-### hp t630 with 16gb ram Qwen3.8-27B-IQ3
-
-- kernel cmdline additions for about 14.5gb of gtt memory: ttm.pages_limit=3801088 ttm.page_pool_size=3801088 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.8-27B-UD-IQ3_S.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q5_1 -ctv q5_1 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --ctx-size 131072
-- achieved speed: pp 2.0 - tg 0.5
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, tg is quite low but it might still be worth it due to the cleverness of the 27B model
-
-### lenovo m715q ryzen 2200ge 24gb ram Qwen3.6-35B-A3B-Q4
-
-- kernel cmdline additions for about 22.5gb of gtt memory: ttm.pages_limit=5898240 ttm.page_pool_size=5898240 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.6-35B-A3B-UD-Q4_K_S.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q8_0 -ctv q8_0 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --spec-type draft-mtp --spec-draft-n-max 2 --ctx-size 131072
-- achieved speed: pp 33 - tg 9
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, tg is quite good but the 35B-a3B moe model is not as clever as the 27B dense one and might take longer to get to the point
-
-### lenovo m715q ryzen 2200ge 24gb ram Qwen3.8-27B-Q4
-
-- kernel cmdline additions for about 22.5gb of gtt memory: ttm.pages_limit=5898240 ttm.page_pool_size=5898240 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Qwen3.8-27B-UD-Q4_K_XL.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q8_0 -ctv q5_1 --jinja --host ip-address --port 8033 --timeout 3600 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.00 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --spec-type draft-mtp --spec-draft-n-max 2 --ctx-size 131072
-- achieved speed: pp 10 - tg 2.2
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, tg is quite low but the 27B dense model is more clever than the 35B-a3B moe model and might get quicker to the point
-
-### lenovo m715q ryzen 2200ge 24gb ram Muse-Glimmer-30B-Q5
-
-- kernel cmdline additions for about 22.5gb of gtt memory: ttm.pages_limit=5898240 ttm.page_pool_size=5898240 amd_iommu=off amdgpu.lockup_timeout=-1
-- llama-server cmdline: -m model-path/Muse-Glimmer-30B-UD-Q5_K_XL.gguf --reasoning off -fa on --fit-target 600 -t 4 -ctk q8_0 -ctv q8_0 --jinja --host ip-address --port 8033 --timeout 3600 --temp 1.0 --top-p 0.95 --top-k 64 -lv 4 -ctxcp 16 --parallel 1 --cache-ram 0 --no-mmproj -lm mmap --ctx-size 131072
-- achieved speed: pp 10 - tg 1.2
-- notes: the llm is in this setup completely running on the gpu, video ram in bios has to be set to 256mb, tg is quite low but the 30B dense model is quite clever and might get quicker to the point
-
-### systems with 32gb ram
-
-- kernel cmdline additions for about 30gb of gtt memory: ttm.pages_limit=7864320 ttm.page_pool_size=7864320 amd_iommu=off amdgpu.lockup_timeout=-1
-- due to the larger memory avaiable a model with a larger quantizationi, better
-  ctk and ctv values or more context then the one used for the 24gb ram example
-could be used
-
-### spark-x2.6 and groot-19b-a3b
-
-there are two models which require less memory than the above mentioned ones
-and still deliver very good results for coding tasks. this section should give
-an idea which quantization of those models (created by bartowski) can be used
-on systems with a certain amount of memory. a nice side effect of the small
-size of those models is that they can process and generate tokens at a
-surprisingly fast rate like around 10-15 pp and around 2-3 tg on a hp t630.
-
-- spark-x2.6 (bartowski/Spark-X2.6-4B-GGUF) - 8gb: q5-k-m, q6-k-m, 12gb: q6-k-l, q8
-- groot-19b-a3b (bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF) - 8gb: iq2-s, 12gb: iq3-xs, 16gb: q4-k-m
 
 ## coding with pi
 
