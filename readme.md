@@ -316,6 +316,16 @@ completely into (gpu) memory, maybe first try without it and if it results in
 errors during startup then add it and see if that helps or which way it runs
 better
 
+the qwen4-35b-a3b model is a bit special as it often needs a second extra model
+file (often as some quantizations include it in the regular model file): the so
+called ngram or engram file (some kind of lookup table for often used token
+combinations) - my recommendation would be to use
+Qwen4-35B-A3B-engram-IQ4_NL.gguf_file from unsloth and use the "--ple" option
+of llama.cpp to add it together with the following extra options: "-lazy-mode
+on -ot per_layer_token_embd=CPU" so that this extra model file is read from the
+ssd and will not be loaded into memory, which is perfectly fine and will not
+result in any extra memory required.
+
 here is an overview of the recommended model options for agentic coding as a
 good starting point:
 - qwen: --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.00 ... temp can be set to
